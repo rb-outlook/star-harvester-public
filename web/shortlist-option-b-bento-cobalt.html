@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Star Harvester : Option B · Bento Grid · Cobalt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Bento Grid · theme: Cobalt · enrichment: none · nav: wordmark + Candidates/History tabs + skip action (sticky) · footer: Ft2 inline */
+:root {
+  color-scheme: light;
+  --color-paper:      oklch(98.5% 0.004 250);
+  --color-ink:         oklch(24%   0.02  258);
+  --color-ink-2:       oklch(34%   0.018 257);
+  --color-muted:       oklch(55%   0.012 255);
+  --color-rule:        oklch(88%   0.010 255);
+  --color-accent:      oklch(58%   0.20  256);
+  --color-accent-ink:  oklch(99%   0.010 256);
+  --color-focus:       oklch(62%   0.20  256);
+  --color-graphite:    oklch(20%   0.016 260);
+  --color-graphite-ink:oklch(94%   0.010 260);
+  --color-danger:      oklch(58%   0.18  25);
+
+  --font-display: "Space Grotesk", -apple-system, sans-serif;
+  --font-body:    "Inter", -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --space-xs: .4rem; --space-sm: .7rem; --space-md: 1.1rem; --space-lg: 1.6rem; --space-xl: 2.5rem; --space-2xl: 3.75rem;
+  --radius-btn: 6px; --radius-card: 10px;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--space-lg) var(--space-2xl); }
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+  padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); margin-bottom: var(--space-xl);
+  position: sticky; top: 0; background: color-mix(in oklch, var(--color-paper) 92%, transparent); backdrop-filter: blur(8px); z-index: 5;
+}
+.wordmark { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); letter-spacing: -.01em; }
+.nav-skip {
+  background: transparent; border: 1px solid oklch(60% 0.16 25); color: oklch(50% 0.16 25);
+  border-radius: var(--radius-btn); padding: .45rem .85rem; font: 500 .82rem var(--font-body); cursor: pointer;
+}
+.nav-skip:hover { background: oklch(60% 0.16 25 / 0.08); }
+.nav-skip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.skip-form { margin: 0 0 0 auto; }
+
+.tabs-inline { display: flex; gap: var(--space-lg); margin-left: var(--space-xl); }
+.tab-link {
+  background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--color-muted);
+  font: 500 .88rem var(--font-body); cursor: pointer; padding: .3rem 0;
+}
+.tab-link:hover { color: var(--color-ink); }
+.tab-link.is-active { color: var(--color-accent); border-color: var(--color-accent); font-weight: 600; }
+.tab-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.view { display: none; }
+.view.is-active { display: block; }
+.view-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 var(--space-md); }
+.view-heading h2 { font-family: var(--font-display); font-size: 1.15rem; color: var(--color-ink); margin: 0; }
+.view-heading .meta-mono { color: var(--color-muted); }
+.hist-full { display: flex; flex-direction: column; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: #fff; overflow: hidden; margin-bottom: var(--space-xl); }
+.hist-full-row {
+  display: flex; align-items: center; gap: var(--space-md); padding: .85rem var(--space-lg);
+  border-bottom: 1px solid var(--color-rule); flex-wrap: wrap;
+}
+.hist-full-row:last-child { border-bottom: 0; }
+.hist-full-row .date { font-family: var(--font-mono); font-size: .8rem; color: var(--color-muted); width: 7rem; flex: none; }
+.hist-full-row .name { font-weight: 500; color: var(--color-ink); }
+.hist-full-row.is-skip .name { color: var(--color-muted); font-weight: 400; }
+.hist-full-row .plan { margin-left: auto; font-size: .84rem; color: var(--color-accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.hist-full-row .plan:hover { border-color: currentColor; }
+.hist-full-row .plan:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.hero-fixed { padding: var(--space-lg) 0 var(--space-xl); max-width: 62ch; }
+.hero-fixed .eyebrow {
+  font: 600 .74rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: var(--space-sm);
+}
+.hero-fixed h1 { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+.hero-fixed p { color: var(--color-muted); margin: 0; font-size: .98rem; }
+
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+.cell { border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-lg); background: #fff; min-width: 0; }
+.span-2x2 { grid-column: span 2; grid-row: span 2; }
+.span-2x1 { grid-column: span 2; }
+.span-1x2 { grid-row: span 2; }
+.span-1x1 { grid-column: span 1; }
+@media (max-width: 820px) { .bento { grid-template-columns: repeat(2, minmax(0,1fr)); } .span-2x2, .span-2x1 { grid-column: span 2; } }
+@media (max-width: 520px) { .bento { grid-template-columns: 1fr; } .span-2x2, .span-2x1, .span-1x2 { grid-column: span 1; } }
+
+.cell--featured { display: flex; flex-direction: column; justify-content: space-between; }
+.status-chip { font: 500 .72rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); background: color-mix(in oklch, var(--color-accent) 10%, #fff); padding: .18rem .55rem; border-radius: 5px; display: inline-block; margin-bottom: .6rem; }
+.cell h2, .cell h3 { font-family: var(--font-display); color: var(--color-ink); margin: 0 0 .35rem; }
+.cell h2 { font-size: 1.35rem; }
+.cell h3 { font-size: 1rem; }
+.meta-mono { font-family: var(--font-mono); font-size: .78rem; color: var(--color-muted); }
+.cell p.desc { font-size: .92rem; color: var(--color-ink-2); margin: .5rem 0 .8rem; }
+.actions { display: flex; gap: .5rem; margin-top: auto; }
+.btn { font: 600 .86rem var(--font-body); border-radius: var(--radius-btn); padding: .55rem 1rem; border: 1px solid transparent; cursor: pointer; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: oklch(52% 0.20 256); }
+.btn--ghost { background: transparent; border-color: var(--color-rule); color: var(--color-ink-2); text-decoration: none; display: inline-flex; align-items: center; }
+.btn--ghost:hover { border-color: var(--color-accent); }
+
+.stat-cell { display: flex; align-items: center; gap: var(--space-xl); }
+.stat-cell .num { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; color: var(--color-ink); }
+.stat-cell .label { font-family: var(--font-mono); font-size: .74rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: .05em; }
+
+.ph-list, .hist-list { display: flex; flex-direction: column; gap: .55rem; }
+.ph-row, .hist-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .88rem; border-bottom: 1px dashed var(--color-rule); padding-bottom: .5rem; }
+.hist-row:last-child, .ph-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* the one dark graphite band : cutoff statement (skip action lives in the sticky nav above) */
+.band {
+  background: var(--color-graphite); color: var(--color-graphite-ink); border-radius: var(--radius-card);
+  padding: var(--space-lg) var(--space-xl); display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-xl);
+}
+.band .label { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.band .cutoff { font-family: var(--font-display); font-size: 1.3rem; }
+
+.footer { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); display: flex; justify-content: space-between; color: var(--color-muted); font-size: .82rem; flex-wrap: wrap; gap: .5rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <span class="wordmark">Star Harvester</span>
+    <nav class="tabs-inline" aria-label="View">
+      <button class="tab-link is-active" data-target="v-candidates" type="button">Candidates</button>
+      <button class="tab-link" data-target="v-history" type="button">History</button>
+    </nav>
+    <form class="skip-form" method="POST" action="/skip" onsubmit="return confirm('Skip tonight? No repo will be cloned; this closes out the run for the night.');">
+      <button class="nav-skip" type="submit">Skip tonight</button>
+    </form>
+  </div>
+
+  <header class="hero-fixed">
+    <span class="eyebrow">Nightly build console</span>
+    <h1>Tonight's candidates</h1>
+    <p>One repo ships tonight. Pick a card, or let the top star-count auto-win at the cutoff.</p>
+  </header>
+
+  <section id="v-candidates" class="view is-active">
+  <section class="bento">
+    <article class="cell cell--featured span-2x2">
+      <div>
+        <span class="status-chip">Top pick</span>
+        <h2>owner/repo-name</h2>
+        <div class="meta-mono">★ 4,120 &middot; TypeScript</div>
+        <p class="desc">Sample data : a one-line description of what the repo does would render here from the GitHub API.</p>
+      </div>
+      <div class="actions">
+        <form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form>
+        <a class="btn btn--ghost" href="#" target="_blank" rel="noopener">View</a>
+      </div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>another/project <span class="meta-mono">★ 1,880</span></h3>
+      <p class="desc">A lightweight event-sourcing library for building auditable state machines in TypeScript.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>a-third/candidate <span class="meta-mono">★ 1,204</span></h3>
+      <p class="desc">CLI for tailing multiple Kubernetes clusters' logs in one merged, color-coded stream.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>fourth/repo <span class="meta-mono">★ 980</span></h3>
+      <p class="desc">Self-hosted alternative to Notion's database views, built on SQLite + htmx.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>fifth/repo <span class="meta-mono">★ 845</span></h3>
+      <p class="desc">Rust crate for zero-copy parsing of Protobuf wire format on embedded targets.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>sixth/repo <span class="meta-mono">★ 790</span></h3>
+      <p class="desc">Browser extension that summarizes long GitHub PR threads into a single timeline.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>seventh/repo <span class="meta-mono">★ 712</span></h3>
+      <p class="desc">Terminal UI for reviewing and bulk-merging Dependabot PRs across an org.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>eighth/repo <span class="meta-mono">★ 664</span></h3>
+      <p class="desc">Static-analysis linter that flags accidental N+1 queries in Django ORM code.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>ninth/repo <span class="meta-mono">★ 601</span></h3>
+      <p class="desc">Minimal state-management library for Svelte with time-travel debugging built in.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell span-1x1">
+      <h3>tenth/repo <span class="meta-mono">★ 588</span></h3>
+      <p class="desc">Local-first note-taking app that syncs via CRDTs over WebRTC, no server required.</p>
+      <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
+    </article>
+
+    <article class="cell stat-cell span-2x1">
+      <div><div class="num">10</div><div class="label">Candidates tonight</div></div>
+      <div><div class="num">23:00</div><div class="label">Cutoff</div></div>
+    </article>
+
+    <article class="cell span-1x2">
+      <h3>Product Hunt Top 10</h3>
+      <div class="ph-list meta-mono">
+        <div class="ph-row"><span>1. Sample Launch A</span></div>
+        <div class="ph-row"><span>2. Sample Launch B</span></div>
+        <div class="ph-row"><span>3. Sample Launch C</span></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="band">
+    <div><div class="label">Nothing worth building tonight?</div><div class="cutoff">Use "Skip tonight" in the top bar : closes out the run, no clone.</div></div>
+  </div>
+  </section>
+
+  <section id="v-history" class="view">
+    <div class="view-heading">
+      <h2>History</h2>
+      <span class="meta-mono">newest first</span>
+    </div>
+    <div class="hist-full">
+      <div class="hist-full-row"><span class="date">2026-07-18</span><span class="name">owner/repo-name</span><span class="meta-mono">★ 4,120 &middot; TypeScript</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row"><span class="date">2026-07-17</span><span class="name">another/project</span><span class="meta-mono">★ 1,880 &middot; Python</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row is-skip"><span class="date">2026-07-16</span><span class="name">skipped : nothing worth building</span></div>
+      <div class="hist-full-row"><span class="date">2026-07-15</span><span class="name">a-third/candidate</span><span class="meta-mono">★ 1,204 &middot; Go</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row is-skip"><span class="date">2026-07-14</span><span class="name">skipped : nothing worth building</span></div>
+      <div class="hist-full-row"><span class="date">2026-07-13</span><span class="name">fourth/repo</span><span class="meta-mono">★ 980 &middot; Rust</span><a class="plan" href="#">business-plan.md</a></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Star Harvester</span><span>Choose before cutoff, or the top star-count wins automatically.</span></div>
+</div>
+
+<script>
+document.querySelectorAll('.tab-link').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-link').forEach(function (b) { b.classList.remove('is-active'); });
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    document.getElementById(btn.dataset.target).classList.add('is-active');
+  });
+});
+</script>
+</body>
+</html>

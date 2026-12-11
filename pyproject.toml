@@ -1,0 +1,24 @@
+[project]
+name = "star-harvester"
+version = "0.1.0"
+description = "Nightly trending-GitHub-repo discovery, sandboxed best-effort build, and license-aware monetization plan generator."
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "openai>=1.0",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "PyYAML>=6.0",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.scripts]
+star-harvester = "star_harvester.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

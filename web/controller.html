@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SH Controller</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0; padding: 2rem; background: #0d1117; color: #e6edf3;
+      max-width: 960px;
+    }
+    h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+    h2 { margin: 1.5rem 0 .6rem; font-size: 1.1rem; }
+    .sub { color: #8b949e; margin-bottom: 1.25rem; line-height: 1.5; }
+    table {
+      width: 100%; border-collapse: collapse; background: #161b22;
+      border: 1px solid #30363d; border-radius: 10px; overflow: hidden;
+      margin-bottom: .5rem;
+    }
+    th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid #30363d; }
+    th { color: #8b949e; font-weight: 600; font-size: .8rem; }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: #3fb950; font-weight: 600; }
+    .warn { color: #d29922; font-weight: 600; }
+    .fail { color: #f85149; font-weight: 600; }
+    code { background: #0d1117; padding: .1rem .35rem; border-radius: 5px; font-size: .85rem; }
+    ul { margin: .4rem 0 0; padding-left: 1.2rem; color: #c9d1d9; }
+    .actions { margin: 1.25rem 0; }
+    button {
+      background: #21262d; color: #c9d1d9; border: 1px solid #30363d;
+      border-radius: 8px; padding: .65rem 1.1rem; font-size: .95rem; cursor: pointer;
+    }
+    button:hover { background: #30363d; }
+    .footer { margin-top: 1.5rem; color: #8b949e; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>SH Controller</h1>
+  <div class="sub">
+    Local readiness console for Star Harvester. Collaborators use paths.publish_dir
+    : not this page. Bound to 127.0.0.1 only.
+  </div>
+
+  <div class="actions">
+    <form method="POST" action="/done" style="margin:0">
+      <button type="submit">Done</button>
+    </form>
+  </div>
+
+  <h2>Installed</h2>
+  <table>
+    <thead><tr><th>Status</th><th>Check</th><th>Detail</th></tr></thead>
+    <tbody>{{INSTALLED_ROWS}}</tbody>
+  </table>
+
+  <h2>Smoke tests</h2>
+  <table>
+    <thead><tr><th>Status</th><th>Check</th><th>Detail</th></tr></thead>
+    <tbody>{{SMOKE_ROWS}}</tbody>
+  </table>
+
+  <h2>Needs work</h2>
+  {{NEEDS_WORK}}
+
+  <h2>Controls</h2>
+  <table>
+    <thead><tr><th>Knob</th><th>Value</th></tr></thead>
+    <tbody>{{CONTROL_ROWS}}</tbody>
+  </table>
+
+  <h2>Recent activity</h2>
+  {{RECENT}}
+
+  <div class="footer">
+    Edit <code>config.yaml</code> / <code>.env</code> to change knobs, then re-run
+    <code>python -m star_harvester controller</code>.
+  </div>
+</body>
+</html>

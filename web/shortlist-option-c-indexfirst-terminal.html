@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Star Harvester : Option C · Index-First · Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · genre: atmospheric (deliberate stretch : dev console, not AI/music) · macrostructure: Index-First · theme: Terminal · enrichment: none · nav: wordmark + text-tab links · footer: minimal one-line */
+:root {
+  color-scheme: dark;
+  --color-paper:   oklch(15%  0.012 150);
+  --color-paper-2: oklch(19%  0.014 150);
+  --color-rule:    oklch(30%  0.012 150);
+  --color-ink:     oklch(93%  0.020 150);
+  --color-muted:   oklch(62%  0.020 150);
+  --color-accent:  oklch(78%  0.19  150);
+  --color-focus:   oklch(82%  0.19  150);
+  --color-danger:  oklch(70%  0.16  25);
+
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --space-xs: .4rem; --space-sm: .7rem; --space-md: 1.1rem; --space-lg: 1.6rem; --space-xl: 2.4rem;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mono);
+  font-weight: 400; line-height: 1.6; font-size: .95rem;
+}
+.wrap { max-width: 800px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-xl); }
+
+.nav { display: flex; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+.wordmark { font-weight: 600; color: var(--color-ink); letter-spacing: -.01em; }
+.wordmark::before { content: "> "; color: var(--color-accent); }
+.tab-links { display: flex; gap: var(--space-md); margin-left: auto; }
+.tab-links button {
+  background: transparent; border: 0; color: var(--color-muted); font: 500 .85rem var(--font-mono);
+  cursor: pointer; padding: .2rem 0; border-bottom: 1px solid transparent;
+}
+.tab-links button:hover { color: var(--color-ink); }
+.tab-links button.is-active { color: var(--color-accent); border-color: var(--color-accent); }
+.tab-links button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.intro { color: var(--color-muted); max-width: 62ch; margin: 0 0 var(--space-lg); font-size: .9rem; }
+.intro strong { color: var(--color-ink); font-weight: 500; }
+
+.skipline { margin-bottom: var(--space-lg); }
+.btn--skip {
+  background: transparent; border: 1px solid var(--color-danger); color: var(--color-danger);
+  font: 500 .82rem var(--font-mono); padding: .5rem .9rem; cursor: pointer; border-radius: 3px;
+}
+.btn--skip:hover { background: color-mix(in oklch, var(--color-danger) 12%, transparent); }
+.btn--skip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.surface { display: none; }
+.surface.is-active { display: block; }
+
+.list { display: flex; flex-direction: column; }
+.row {
+  display: flex; align-items: baseline; gap: var(--space-md); padding: .85rem 0;
+  border-bottom: 1px solid var(--color-rule); flex-wrap: wrap;
+}
+.row .idx { color: var(--color-muted); width: 1.6rem; flex: none; }
+.row .name { color: var(--color-ink); font-weight: 500; text-decoration: none; }
+.row .name:hover { color: var(--color-accent); }
+.row .name:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.row .meta { color: var(--color-muted); font-size: .84rem; }
+.row .desc { flex-basis: 100%; color: var(--color-muted); font-size: .86rem; margin-top: .15rem; padding-left: 2.35rem; }
+.row .actions { margin-left: auto; display: flex; gap: .6rem; }
+.row .actions button, .row .actions a {
+  background: transparent; border: 0; color: var(--color-accent); font: 500 .82rem var(--font-mono);
+  cursor: pointer; text-decoration: none; padding: 0; border-bottom: 1px solid transparent;
+}
+.row .actions button:hover, .row .actions a:hover { border-color: var(--color-accent); }
+.row .actions button:focus-visible, .row .actions a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.row.is-skip { color: var(--color-muted); }
+.row .date { color: var(--color-muted); width: 6.5rem; flex: none; font-size: .84rem; }
+
+.rail-label { color: var(--color-muted); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; margin: var(--space-md) 0 .3rem; }
+
+.footer { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: .82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 480px) { .row .desc { padding-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <span class="wordmark">star-harvester</span>
+    <div class="tab-links">
+      <button class="is-active" data-target="s-github" type="button">github</button>
+      <button data-target="s-ph" type="button">producthunt</button>
+      <button data-target="s-history" type="button">history</button>
+    </div>
+  </nav>
+
+  <p class="intro">Tonight's candidates, most-starred first. <strong>Choose</strong> clones and installs in the sandbox; do nothing and the top pick auto-wins at <strong>23:00</strong>.</p>
+
+  <div class="skipline">
+    <form method="POST" action="/skip" onsubmit="return confirm('Skip tonight? No repo will be cloned; this closes out the run for the night.');" style="margin:0;">
+      <button class="btn--skip" type="submit">skip tonight : nothing i want</button>
+    </form>
+  </div>
+
+  <section id="s-github" class="surface is-active">
+    <div class="list">
+      <div class="row">
+        <span class="idx">01</span>
+        <a class="name" href="#" target="_blank" rel="noopener">owner/repo-name</a>
+        <span class="meta">★ 4,120 · TypeScript</span>
+        <div class="actions">
+          <form method="POST" action="/choose" style="margin:0;"><button type="submit">choose</button></form>
+          <a href="#" target="_blank" rel="noopener">view</a>
+        </div>
+        <span class="desc">Sample data : a one-line description of what the repo does would render here.</span>
+      </div>
+      <div class="row">
+        <span class="idx">02</span>
+        <a class="name" href="#" target="_blank" rel="noopener">another/project</a>
+        <span class="meta">★ 1,880 · Python</span>
+        <div class="actions">
+          <form method="POST" action="/choose" style="margin:0;"><button type="submit">choose</button></form>
+          <a href="#" target="_blank" rel="noopener">view</a>
+        </div>
+        <span class="desc">Sample description : second candidate on the shortlist.</span>
+      </div>
+      <div class="row">
+        <span class="idx">03</span>
+        <a class="name" href="#" target="_blank" rel="noopener">a-third/candidate</a>
+        <span class="meta">★ 1,204 · Go</span>
+        <div class="actions">
+          <form method="POST" action="/choose" style="margin:0;"><button type="submit">choose</button></form>
+          <a href="#" target="_blank" rel="noopener">view</a>
+        </div>
+        <span class="desc">Sample description : third candidate on the shortlist.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-ph" class="surface">
+    <div class="rail-label">Product Hunt top 10 : informational only</div>
+    <div class="list">
+      <div class="row"><span class="idx">01</span><span class="name">Sample Launch A</span></div>
+      <div class="row"><span class="idx">02</span><span class="name">Sample Launch B</span></div>
+    </div>
+  </section>
+
+  <section id="s-history" class="surface">
+    <div class="rail-label">History : newest first</div>
+    <div class="list">
+      <div class="row"><span class="date">2026-07-17</span><span class="name">owner/repo-name</span><div class="actions"><a href="#">plan</a></div></div>
+      <div class="row is-skip"><span class="date">2026-07-16</span><span>skipped : nothing worth building</span></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>star-harvester</span><span>choose before cutoff, or top star-count wins automatically</span></div>
+</div>
+
+<script>
+document.querySelectorAll('.tab-links button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-links button').forEach(function (b) { b.classList.remove('is-active'); });
+    document.querySelectorAll('.surface').forEach(function (s) { s.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    document.getElementById(btn.dataset.target).classList.add('is-active');
+  });
+});
+</script>
+</body>
+</html>

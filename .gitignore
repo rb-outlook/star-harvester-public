@@ -1,0 +1,21 @@
+# Secrets - never commit (see docs/SECRETS.md)
+.env
+*.key
+*.pem
+
+# Runtime state and outputs
+state/
+output/
+.work/
+logs/
+web/preview-shortlist.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

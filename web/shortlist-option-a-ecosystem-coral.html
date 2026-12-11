@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Star Harvester : Option A · Ecosystem Index · Coral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Ecosystem Index · theme: Coral · enrichment: none (typography only) · nav: N5 floating pill · footer: Ft2 inline */
+:root {
+  color-scheme: light;
+  --color-paper:      oklch(97%   0.012 35);
+  --color-paper-2:    oklch(94%   0.014 35);
+  --color-rule:       oklch(85%   0.012 35);
+  --color-ink:        oklch(20%   0.014 35);
+  --color-ink-2:      oklch(34%   0.012 35);
+  --color-muted:      oklch(52%   0.010 35);
+  --color-accent:     oklch(62%   0.19  30);
+  --color-accent-ink: oklch(99%   0.010 30);
+  --color-focus:      oklch(66%   0.19  30);
+  --color-danger:     oklch(56%   0.17  25);
+
+  --font-display: "Inter Tight", -apple-system, Segoe UI, sans-serif;
+  --font-body:    "Inter", -apple-system, Segoe UI, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --space-xs: .375rem; --space-sm: .625rem; --space-md: 1rem;
+  --space-lg: 1.5rem; --space-xl: 2.25rem; --space-2xl: 3.5rem;
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 999px;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; font-family: var(--font-body); color: var(--color-ink-2);
+  background: var(--color-paper); font-weight: 400; line-height: 1.5;
+}
+a { color: inherit; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+
+.masthead h1 {
+  font-family: var(--font-display); font-weight: 700; color: var(--color-ink);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); letter-spacing: -.02em; margin: 0 0 var(--space-sm);
+}
+.masthead p {
+  max-width: 52ch; color: var(--color-muted); margin: 0 0 var(--space-lg); font-size: .98rem;
+}
+.tag { color: var(--color-accent); font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em;
+  text-transform: uppercase; display: block; margin-bottom: var(--space-xs); }
+
+/* N5 : floating pill nav, doubles as the surface-switcher */
+.pillnav {
+  position: sticky; top: var(--space-md); z-index: 5; display: inline-flex; gap: .25rem;
+  background: color-mix(in oklch, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(10px); border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill); padding: .3rem; margin-bottom: var(--space-xl);
+  box-shadow: 0 6px 20px oklch(20% 0.014 35 / 0.06);
+}
+.pillnav button {
+  font: 500 .88rem var(--font-body); border: 0; background: transparent; color: var(--color-muted);
+  padding: .55rem 1.05rem; border-radius: var(--radius-pill); cursor: pointer; transition: color .2s var(--ease-out), background .2s var(--ease-out);
+}
+.pillnav button:hover { color: var(--color-ink); }
+.pillnav button.is-active { background: var(--color-ink); color: var(--color-paper); }
+.pillnav button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.surface { display: none; }
+.surface.is-active { display: block; }
+
+.rail-label {
+  font-family: var(--font-mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--color-muted); margin: 0 0 var(--space-md); padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.featured {
+  display: flex; gap: var(--space-lg); align-items: flex-start; background: var(--color-paper-2);
+  border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.avatar {
+  width: 52px; height: 52px; border-radius: var(--radius-sm); flex: none;
+  background: linear-gradient(160deg, var(--color-accent), oklch(72% 0.15 30));
+}
+.featured h2 { margin: 0 0 .3rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--color-ink); }
+.meta { font-family: var(--font-mono); font-size: .76rem; color: var(--color-muted); letter-spacing: .01em; }
+.desc { margin: .5rem 0 .75rem; color: var(--color-ink-2); font-size: .95rem; max-width: 60ch; }
+.topics { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: var(--space-md); }
+.topic {
+  font: 500 .72rem var(--font-mono); padding: .2rem .6rem; border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-accent) 12%, var(--color-paper)); color: var(--color-ink-2);
+}
+.actions { display: flex; gap: .5rem; }
+.btn {
+  font: 600 .9rem var(--font-body); border-radius: var(--radius-pill); padding: .6rem 1.15rem;
+  border: 1px solid transparent; cursor: pointer; transition: transform .15s var(--ease-out), background .2s var(--ease-out);
+}
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: oklch(58% 0.19 30); }
+.btn--ghost { background: transparent; border-color: var(--color-rule); color: var(--color-ink-2); text-decoration: none; display: inline-flex; align-items: center; }
+.btn--ghost:hover { background: var(--color-paper-2); }
+
+.grid { display: grid; gap: var(--space-md); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-xl); }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg);
+  background: var(--color-paper); transition: border-color .2s var(--ease-out);
+}
+.card:hover { border-color: color-mix(in oklch, var(--color-accent) 45%, var(--color-rule)); }
+.card h3 { margin: 0 0 .25rem; font-family: var(--font-display); font-size: 1.02rem; color: var(--color-ink); }
+.card .desc { font-size: .88rem; margin: .4rem 0 .6rem; }
+.card .actions .btn { padding: .45rem .9rem; font-size: .82rem; }
+
+.hist-row {
+  display: flex; align-items: center; gap: var(--space-md); padding: .65rem 0;
+  border-bottom: 1px solid var(--color-rule); flex-wrap: wrap;
+}
+.hist-date { font-family: var(--font-mono); font-size: .78rem; color: var(--color-muted); width: 8.5rem; flex: none; }
+.hist-name { font-weight: 500; color: var(--color-ink); }
+.hist-plan { margin-left: auto; font-size: .82rem; color: var(--color-accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.hist-plan:hover { border-color: currentColor; }
+
+.skipbar { margin-bottom: var(--space-xl); }
+.btn--skip {
+  background: transparent; border: 1px solid var(--color-danger); color: var(--color-danger);
+  border-radius: var(--radius-pill); padding: .55rem 1.05rem; font: 500 .85rem var(--font-body); cursor: pointer;
+}
+.btn--skip:hover { background: color-mix(in oklch, var(--color-danger) 8%, transparent); }
+.btn--skip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.footer {
+  margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule);
+  display: flex; justify-content: space-between; color: var(--color-muted); font-size: .82rem; flex-wrap: wrap; gap: .5rem;
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <span class="tag">Nightly discovery · 3 surfaces</span>
+    <h1>Tonight's shortlist</h1>
+    <p>Featured &middot; GitHub Trending &middot; Product Hunt &middot; History : pick a repo to clone and install, or let the tool auto-pick the top star-count at the cutoff.</p>
+  </div>
+
+  <div class="skipbar">
+    <form method="POST" action="/skip" onsubmit="return confirm('Skip tonight? No repo will be cloned; this closes out the run for the night.');" style="margin:0;">
+      <button class="btn--skip" type="submit">Nothing I want : skip tonight</button>
+    </form>
+  </div>
+
+  <nav class="pillnav" aria-label="Discovery surface">
+    <button class="is-active" data-target="s-github" type="button">GitHub Trending</button>
+    <button data-target="s-ph" type="button">Product Hunt</button>
+    <button data-target="s-history" type="button">History</button>
+  </nav>
+
+  <section id="s-github" class="surface is-active">
+    <div class="rail-label">Featured &middot; highest-starred, auto-picked at cutoff if idle</div>
+    <div class="featured">
+      <div class="avatar" aria-hidden="true"></div>
+      <div style="min-width:0;">
+        <h2>owner/repo-name <span class="meta">★ 4,120 &middot; TypeScript</span></h2>
+        <p class="desc">Sample data : a one-line description of what the repo does would render here from the GitHub API.</p>
+        <div class="topics"><span class="topic">llm</span><span class="topic">agents</span><span class="topic">cli</span></div>
+        <div class="actions">
+          <form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form>
+          <a class="btn btn--ghost" href="#" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="rail-label">Also trending tonight</div>
+    <div class="grid">
+      <article class="card">
+        <h3>another/project <span class="meta">★ 1,880 &middot; Python</span></h3>
+        <p class="desc">Sample description : second candidate on the shortlist.</p>
+        <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form><a class="btn btn--ghost" href="#">View</a></div>
+      </article>
+      <article class="card">
+        <h3>a-third/candidate <span class="meta">★ 1,204 &middot; Go</span></h3>
+        <p class="desc">Sample description : third candidate on the shortlist.</p>
+        <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form><a class="btn btn--ghost" href="#">View</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="s-ph" class="surface">
+    <div class="rail-label">Product Hunt Top 10 &middot; informational only</div>
+    <p class="desc">Sample data : the Product Hunt rail lists today's top launches for inspiration; it doesn't drive the pipeline.</p>
+  </section>
+
+  <section id="s-history" class="surface">
+    <div class="rail-label">History &middot; newest first</div>
+    <div class="hist-row"><span class="hist-date">2026-07-17</span><span class="hist-name">owner/repo-name</span><a class="hist-plan" href="#">business-plan.md</a></div>
+    <div class="hist-row"><span class="hist-date">2026-07-16</span><span class="hist-name" style="color:var(--color-muted); font-style:normal;">skipped : nothing worth building</span></div>
+  </section>
+
+  <div class="footer">
+    <span>Star Harvester</span>
+    <span>Choose before the cutoff, or the top star-count wins automatically.</span>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.pillnav button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.pillnav button').forEach(function (b) { b.classList.remove('is-active'); });
+    document.querySelectorAll('.surface').forEach(function (s) { s.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    document.getElementById(btn.dataset.target).classList.add('is-active');
+  });
+});
+</script>
+</body>
+</html>

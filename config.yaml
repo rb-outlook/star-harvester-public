@@ -1,0 +1,63 @@
+# Star Harvester configuration. Secrets live in .env, never here.
+
+discovery:
+  min_stars: 50          # minimum stargazers to be considered "trending"
+  days: 14               # look at repos created within the last N days
+  languages: []          # empty = any language; e.g. ["Python", "TypeScript"]
+  candidate_pool: 40     # how many repos to fetch before firewall/seen filtering
+  shortlist_size: 10     # how many to present for selection each night
+  require_english_description: true  # drop repos whose description looks non-English
+
+selection:
+  shortlist_time: "22:30"        # when the nightly job is scheduled (informational)
+  cutoff_time: "23:00"           # local time; after this the tool auto-picks
+  web_host: "127.0.0.1"
+  web_port: 8787
+  poll_interval_seconds: 3
+  open_browser: true
+  show_readme: true      # fetch + show a README excerpt on each shortlist card
+  readme_chars: 900      # length of README excerpt shown on each card
+  # Keep the paste-prompt copy page open this long when OpenAI isn't used.
+  prompt_page_timeout_seconds: 1800
+
+build:
+  enable_docker: true
+  timeout_seconds: 1800  # 30 min hard cap on a build attempt
+  memory: "8g"           # large TS monorepos (Documenso) need ~4GB+ Node heap
+  cpus: "2"
+  pids_limit: 512
+
+producthunt:
+  enable: true
+  limit: 10               # top N products shown on the Product Hunt tab
+  order: "RANKING"        # RANKING | VOTES | NEWEST | FEATURED_AT
+
+llm:
+  model: "gpt-4.1"
+  max_tokens: 2000
+  readme_char_limit: 12000
+
+firewall:
+  # These are ALWAYS blocked in code (see docs/FIREWALL.md); list adds extras.
+  extra_blocked_repos: []        # e.g. ["owner/name"]
+  extra_blocked_owners: []       # e.g. ["some-org"]
+  keywords:                      # skip any repo whose name/description matches
+    - "myfreemeds"
+    - "my free meds"
+    - "reinvent healthcare"
+    - "mfm-eligibility"
+
+paths:
+  state_dir: "state"
+  output_dir: "output"
+  work_dir: ".work"
+  # Cloud-synced folder for collaborator docs (SharePoint, OneDrive, etc.).
+  # Example: "C:/Users/you/OneDrive/TeamDrive/Star Harvester" or "/home/you/sync/star-harvester"
+  # Leave empty until the library is created and synced.
+  publish_dir: ""
+
+controller:
+  web_port: 8788
+  page_timeout_seconds: 1800
+  open_browser: true
+  auto_publish: true       # copy run docs to publish_dir when it is set

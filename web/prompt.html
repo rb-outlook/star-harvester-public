@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Star Harvester - Monetization Prompt</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0; padding: 2rem; background: #0d1117; color: #e6edf3;
+      max-width: 920px;
+    }
+    h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+    .sub { color: #8b949e; margin-bottom: 1rem; line-height: 1.5; }
+    .sub a { color: #58a6ff; }
+    .reason {
+      border: 1px solid #30363d; border-radius: 8px; padding: .75rem 1rem;
+      background: #161b22; color: #d29922; margin-bottom: 1rem; font-size: .9rem;
+    }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    button {
+      border: 0; border-radius: 8px; padding: .65rem 1.1rem; font-size: .95rem;
+      cursor: pointer;
+    }
+    button.copy { background: #238636; color: white; }
+    button.copy:hover { background: #2ea043; }
+    button.copy.copied { background: #1f6feb; }
+    button.done {
+      background: #21262d; color: #c9d1d9; border: 1px solid #30363d;
+    }
+    button.done:hover { background: #30363d; }
+    textarea {
+      width: 100%; min-height: 28rem; box-sizing: border-box;
+      background: #161b22; color: #e6edf3; border: 1px solid #30363d;
+      border-radius: 10px; padding: 1rem 1.1rem; font-family: ui-monospace,
+        SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem;
+      line-height: 1.45; resize: vertical;
+    }
+    .footer { margin-top: 1rem; color: #8b949e; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>Monetization prompt</h1>
+  <div class="sub">
+    For <a href="{{REPO_URL}}" target="_blank" rel="noopener">{{REPO_NAME}}</a>.
+    Copy this into ChatGPT, Claude, Gemini, or Cursor, then save the reply into
+    <code>business-plan.md</code> if you want.
+  </div>
+  <div class="reason">{{REASON}}</div>
+  <div class="actions">
+    <button class="copy" type="button" id="copy-btn">Copy prompt</button>
+    <form method="POST" action="/done" style="margin:0">
+      <button class="done" type="submit">Done</button>
+    </form>
+  </div>
+  <textarea id="prompt" readonly>{{PROMPT}}</textarea>
+  <div class="footer">Also saved under <code>{{OUTPUT_HINT}}</code>. This page closes after Done or timeout.</div>
+  <script>
+    const btn = document.getElementById("copy-btn");
+    const box = document.getElementById("prompt");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(box.value);
+      } catch (_) {
+        box.focus();
+        box.select();
+        document.execCommand("copy");
+      }
+      btn.textContent = "Copied";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copy prompt";
+        btn.classList.remove("copied");
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
